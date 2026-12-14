@@ -1,0 +1,216 @@
+<mxfile host="Electron" pages="2">
+  <diagram id="azure-infra" name="Azure infrastructure">
+    <mxGraphModel dx="1023" dy="1196" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="700" math="0" shadow="0" adaptiveColors="auto">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1B1F24;" value="Azure Infra" vertex="1">
+          <mxGeometry height="36" width="360" x="24" y="8" as="geometry" />
+        </mxCell>
+        <mxCell id="users" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;fontSize=14;arcSize=12;" value="Users" vertex="1">
+          <mxGeometry height="52" width="140" x="330" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="github" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F2F4F7;strokeColor=#B8C0CC;fontColor=#1B1F24;fontSize=14;arcSize=12;" value="GitHub Actions&lt;br&gt;&lt;small&gt;OIDC&lt;/small&gt;" vertex="1">
+          <mxGeometry height="52" width="200" x="100" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="rg" parent="1" style="swimlane;startSize=28;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" value="Resource group" vertex="1">
+          <mxGeometry height="470" width="780" y="230" as="geometry">
+            <mxRectangle height="30" width="150" y="290" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="idDeploy" parent="rg" style="image;aspect=fixed;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/identity/Managed_Identities.svg;labelPerimeter=1;" value="Deploy identity&lt;br&gt;&lt;small&gt;Contributor, AcrPush&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="175" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="acr" parent="rg" style="image;aspect=fixed;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/containers/Container_Registries.svg;labelPerimeter=1;" value="Container Registry&lt;br&gt;&lt;small&gt;Basic, private&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="375" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="idPull" parent="rg" style="image;aspect=fixed;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/identity/Managed_Identities.svg;labelPerimeter=1;" value="Pull identity&lt;br&gt;&lt;small&gt;AcrPull&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="555" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cae" parent="rg" style="swimlane;startSize=28;fillColor=#F6F9FF;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" value="cae-sinwo" vertex="1">
+          <mxGeometry height="215" width="750" x="25" y="250" as="geometry">
+            <mxRectangle height="30" width="110" x="370" y="280" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dev" parent="cae" style="swimlane;startSize=28;fillColor=#F3FAF5;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" value="DEV" vertex="1">
+          <mxGeometry height="150" width="350" y="50" as="geometry">
+            <mxRectangle height="30" width="70" x="16" y="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="beDev" parent="dev" style="image;aspect=fixed;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;labelPerimeter=1;" value="Backend&lt;br&gt;&lt;small&gt;ca-backend-dev :8000&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="50" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="feDev" parent="dev" style="image;aspect=fixed;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;labelPerimeter=1;" value="Frontend&lt;br&gt;&lt;small&gt;ca-frontend-dev :80&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="eApiDev" edge="1" parent="dev" source="feDev" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="beDev" value="BACKEND_URL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="prod" parent="cae" style="swimlane;startSize=28;fillColor=#FFF7F2;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" value="PROD" vertex="1">
+          <mxGeometry height="150" width="350" x="400" y="50" as="geometry">
+            <mxRectangle height="30" width="80" x="380" y="44" as="alternateBounds" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="feProd" parent="prod" style="image;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;labelPerimeter=1;aspect=fixed;" value="Frontend&lt;br&gt;&lt;small&gt;ca-frontend-prod :80&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="50" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="beProd" parent="prod" style="image;aspect=fixed;html=1;align=center;fontSize=14;fontColor=#1B1F24;verticalLabelPosition=bottom;verticalAlign=top;image=https://app.diagrams.net/img/lib/azure2/other/Worker_Container_App.svg;labelPerimeter=1;" value="Backend&lt;br&gt;&lt;small&gt;ca-backend-prod :8000&lt;/small&gt;" vertex="1">
+          <mxGeometry height="50" width="50" x="250" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="eApiProd" edge="1" parent="prod" source="feProd" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="beProd" value="BACKEND_URL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ePush" edge="1" parent="rg" source="idDeploy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="acr" value="AcrPush">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ePull" edge="1" parent="rg" source="idPull" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;verticalAlign=bottom;labelPlacement=auto;" target="acr" value="AcrPull">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="eImages" edge="1" parent="rg" source="idPull" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" target="cae" value="image pull">
+          <mxGeometry relative="1" x="-0.2081" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="580" y="260" />
+              <mxPoint x="580" y="260" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eRoll" edge="1" parent="rg" source="idDeploy" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" target="cae" value="roll apps">
+          <mxGeometry relative="1" x="0.0164" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="200" y="140" />
+              <mxPoint x="200" y="140" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eUsersDev" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;" target="feDev" value="HTTPS">
+          <mxGeometry relative="1" x="-0.9155" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="400" y="132" />
+              <mxPoint x="400" y="280" />
+              <mxPoint x="340" y="280" />
+              <mxPoint x="340" y="400" />
+              <mxPoint x="400" y="400" />
+              <mxPoint x="400" y="595" />
+            </Array>
+            <mxPoint x="560" y="890" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eUsersProd" edge="1" parent="1" source="users" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="feProd" value="">
+          <mxGeometry relative="1" x="0.1433" y="60" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="400" y="132" />
+              <mxPoint x="400" y="280" />
+              <mxPoint x="460" y="280" />
+              <mxPoint x="460" y="400" />
+              <mxPoint x="400" y="400" />
+              <mxPoint x="400" y="595" />
+            </Array>
+            <mxPoint x="384" y="980" as="sourcePoint" />
+            <mxPoint x="459" y="635" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="eOidc" edge="1" parent="1" source="github" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;labelPlacement=auto;" target="idDeploy" value="OIDC">
+          <mxGeometry relative="1" x="-0.6456" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="cicd" name="CI/CD pipeline">
+    <mxGraphModel adaptiveColors="auto" dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="640" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="SINWO CI/CD" style="text;html=1;fontSize=20;fontStyle=1;align=left;verticalAlign=middle;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="24" y="8" width="320" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="lanePr" value="Pull request" style="swimlane;horizontal=0;startSize=110;fillColor=#F7F8FA;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="24" y="56" width="1040" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="laneDev" value="Push to main" style="swimlane;horizontal=0;startSize=110;fillColor=#F3FAF5;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="24" y="206" width="1040" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="laneProd" value="Tag v*.*.*" style="swimlane;horizontal=0;startSize=110;fillColor=#FFF7F2;strokeColor=#D5DAE1;html=1;fontSize=14;fontStyle=1;fontColor=#1B1F24;" vertex="1" parent="1">
+          <mxGeometry x="24" y="356" width="1040" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" value="Path filter&lt;br&gt;&lt;small&gt;backend or frontend&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="lanePr">
+          <mxGeometry x="120" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" value="Lint and test&lt;br&gt;&lt;small&gt;image build, no push&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="lanePr">
+          <mxGeometry x="300" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" value="ci-status&lt;br&gt;&lt;small&gt;required check&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="lanePr">
+          <mxGeometry x="480" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" value="CI passed&lt;br&gt;&lt;small&gt;no deploy&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="lanePr">
+          <mxGeometry x="660" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" value="Path filter&lt;br&gt;&lt;small&gt;skip if unchanged&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneDev">
+          <mxGeometry x="120" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" value="Push to ACR&lt;br&gt;&lt;small&gt;dev-sha, dev-latest&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneDev">
+          <mxGeometry x="300" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" value="Roll DEV apps&lt;br&gt;&lt;small&gt;OIDC, environment dev&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneDev">
+          <mxGeometry x="480" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" value="DEV healthy&lt;br&gt;&lt;small&gt;/api/health&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneDev">
+          <mxGeometry x="660" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="CI both apps&lt;br&gt;&lt;small&gt;tag always runs both&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneProd">
+          <mxGeometry x="120" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="ci-status&lt;br&gt;&lt;small&gt;then call CD&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneProd">
+          <mxGeometry x="300" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="Push to ACR&lt;br&gt;&lt;small&gt;version, prod-latest&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneProd">
+          <mxGeometry x="480" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="Roll PROD apps&lt;br&gt;&lt;small&gt;environment prod&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEF4FF;strokeColor=#9DB8F2;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneProd">
+          <mxGeometry x="660" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="PROD healthy&lt;br&gt;&lt;small&gt;/api/health&lt;/small&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E7F6EC;strokeColor=#8BCB9F;fontColor=#1B1F24;fontSize=14;arcSize=12;" vertex="1" parent="laneProd">
+          <mxGeometry x="840" y="45" width="150" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="note" value="Push to main deploys DEV and does not run CI. A version tag runs CI, then CI calls CD for PROD. Pull requests stop after CI. A failed or cancelled job stops the run. Health checks retry for 180 seconds." style="rounded=1;whiteSpace=wrap;html=1;align=left;spacingLeft=8;fillColor=#FFF9DB;strokeColor=#E9D58A;fontColor=#1B1F24;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="24" y="522" width="1040" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="ep1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="lanePr" source="p1" target="p2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="lanePr" source="p2" target="p3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ep3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="lanePr" source="p3" target="p4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneDev" source="d1" target="d2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneDev" source="d2" target="d3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ed3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneDev" source="d3" target="d4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneProd" source="r1" target="r2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er2" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneProd" source="r2" target="r3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er3" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneProd" source="r3" target="r4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="er4" style="edgeStyle=orthogonalEdgeStyle;rounded=1;html=1;strokeColor=#8A94A6;fontColor=#5A626E;fontSize=12;labelBackgroundColor=default;defaultLabelBackgroundColor=page;" edge="1" parent="laneProd" source="r4" target="r5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
